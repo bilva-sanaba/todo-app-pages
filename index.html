@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ff6b4a" />
+    <script>
+      // Apply the last-used palette and light/dark choice before first
+      // paint, so nobody on Ocean sees a flash of Sunny (also themes the
+      // sign-in page). Mirrors applyTheme() in src/theme.ts (and the bar colours in src/themes.ts); the account's
+      // settings take over once loaded.
+      (function () {
+        var theme = "sunny", appearance = "system";
+        try {
+          theme = localStorage.getItem("todo-app:theme") || theme;
+          appearance = localStorage.getItem("todo-app:appearance") || appearance;
+        } catch (e) {}
+        var bars = {"sunny": ["#ff6b4a", "#1a1411"], "ocean": ["#3d97f5", "#0c1520"], "matcha": ["#6fae5b", "#111610"], "berry": ["#e0578f", "#1a1116"], "ink": ["#5a5a5a", "#121212"]};
+        if (!bars[theme]) theme = "sunny";
+        if (appearance !== "light" && appearance !== "dark") appearance = "system";
+        var root = document.documentElement;
+        root.setAttribute("data-theme", theme);
+        root.setAttribute("data-appearance", appearance);
+        var dark = appearance === "dark" || (appearance === "system" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.querySelector('meta[name="theme-color"]').setAttribute("content", bars[theme][dark ? 1 : 0]);
+      })();
+    </script>
+    <title>To-Do</title>
+    <script type="module" crossorigin src="/todo-app-pages/assets/index-DjzQXjYh.js"></script>
+    <link rel="stylesheet" crossorigin href="/todo-app-pages/assets/index-DOnHmFgm.css">
+  <link rel="manifest" href="/todo-app-pages/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
